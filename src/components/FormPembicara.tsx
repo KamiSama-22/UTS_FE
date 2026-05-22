@@ -12,11 +12,18 @@ export const FormPembicara: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
+    // MEMPERBAIKI PAYLOAD: Sesuaikan nama properti ke backend
+    const bodyData = {
+      name: name,
+      title: expertise, // Mengubah 'expertise' dari form menjadi 'title' sesuai tabel
+      avatar: ""        // Memberikan nilai default kosong agar tidak error NOT NULL di database
+    };
+
     // Menggunakan backtick dan variabel BASE_URL dinamis
     fetch(`${BASE_URL}/api/pembicara`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, expertise })
+      body: JSON.stringify(bodyData) // Kirim objek bodyData yang sudah disesuaikan
     })
     .then(res => {
       if (res.ok) {
@@ -25,7 +32,7 @@ export const FormPembicara: React.FC = () => {
         setExpertise('');
         navigate('/dashboard/event');
       } else {
-        alert('Gagal menambahkan pembicara');
+        alert('Gagal menambahkan pembicara. Silakan cek struktur data backend.');
       }
     })
     .catch(err => console.error(err));

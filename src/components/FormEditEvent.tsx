@@ -34,7 +34,6 @@ export const FormEditEvent: React.FC<FormEditProps> = ({ eventId, onCancel, onSu
       .then(data => setSpeakers(data))
       .catch(err => console.error("Gagal load pembicara:", err));
 
-    // Mengambil data detail event lama berdasarkan ID
     fetch(`${BASE_URL}/api/events`)
       .then(res => res.json())
       .then((data: any[]) => {
