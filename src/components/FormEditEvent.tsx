@@ -19,18 +19,23 @@ export const FormEditEvent: React.FC<FormEditProps> = ({ eventId, onCancel, onSu
   const [selectedCategory, setSelectedCategory] = useState('');
   const [selectedSpeaker, setSelectedSpeaker] = useState('');
 
+  const BASE_URL = import.meta.env.VITE_API_URL;
+
   useEffect(() => {
-    fetch('http://localhost:5000/api/categories')
+    // Mengambil data kategori untuk dropdown
+    fetch(`${BASE_URL}/api/categories`)
       .then(res => res.json())
       .then(data => setCategories(data))
       .catch(err => console.error("Gagal load kategori:", err));
 
-    fetch('http://localhost:5000/api/pembicara')
+    // Mengambil data pembicara untuk dropdown
+    fetch(`${BASE_URL}/api/pembicara`)
       .then(res => res.json())
       .then(data => setSpeakers(data))
       .catch(err => console.error("Gagal load pembicara:", err));
 
-    fetch(`http://localhost:5000/api/events`)
+    // Mengambil data detail event lama berdasarkan ID
+    fetch(`${BASE_URL}/api/events`)
       .then(res => res.json())
       .then((data: any[]) => {
         const currentEvent = data.find(e => e.id === eventId);
@@ -60,7 +65,8 @@ export const FormEditEvent: React.FC<FormEditProps> = ({ eventId, onCancel, onSu
       pembicaraId: Number(selectedSpeaker)
     };
 
-    fetch(`http://localhost:5000/api/events/${eventId}`, {
+    // Melakukan request PUT untuk memperbarui data event
+    fetch(`${BASE_URL}/api/events/${eventId}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(updatedData)

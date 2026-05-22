@@ -6,10 +6,14 @@ export const FormPembicara: React.FC = () => {
   const [expertise, setExpertise] = useState('');
   const navigate = useNavigate();
 
+  // Ambil BASE_URL secara dinamis dari file .env Vite
+  const BASE_URL = import.meta.env.VITE_API_URL;
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    fetch('http://localhost:5000/api/pembicara', {
+    // Menggunakan backtick dan variabel BASE_URL dinamis
+    fetch(`${BASE_URL}/api/pembicara`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name, expertise })

@@ -15,8 +15,11 @@ export const DashboardSpeaker: React.FC = () => {
   const [editTitle, setEditTitle] = useState('');
   const navigate = useNavigate();
 
+  const BASE_URL = import.meta.env.VITE_API_URL;
+
+  // 1. GET: Mengambil data pembicara dari backend
   const fetchSpeakers = () => {
-    fetch('http://localhost:5000/api/pembicara')
+    fetch(`${BASE_URL}/api/pembicara`)
       .then((res) => {
         if (!res.ok) throw new Error('Gagal memuat pembicara');
         return res.json();
@@ -31,12 +34,12 @@ export const DashboardSpeaker: React.FC = () => {
     fetchSpeakers();
   }, []);
 
-  // Fungsi Simpan Perubahan Edit Pembicara
+  // 2. PUT: Menyimpan Perubahan Edit Pembicara
   const handleSaveEdit = async (id: number) => {
     if (!editName.trim() || !editTitle.trim()) return;
 
     try {
-      const res = await fetch(`http://localhost:5000/api/pembicara/${id}`, {
+      const res = await fetch(`${BASE_URL}/api/pembicara/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: editName.trim(), title: editTitle.trim() }),
@@ -49,12 +52,12 @@ export const DashboardSpeaker: React.FC = () => {
     }
   };
 
-  // Fungsi Hapus Pembicara
+  // 3. DELETE: Menghapus Data Pembicara
   const handleDelete = async (id: number) => {
     if (!window.confirm('Yakin ingin menghapus pembicara ini?')) return;
 
     try {
-      const res = await fetch(`http://localhost:5000/api/pembicara/${id}`, {
+      const res = await fetch(`${BASE_URL}/api/pembicara/${id}`, {
         method: 'DELETE',
       });
       if (!res.ok) throw new Error('Gagal menghapus pembicara');

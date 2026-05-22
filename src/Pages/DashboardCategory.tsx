@@ -13,9 +13,12 @@ export const DashboardCategory: React.FC = () => {
   const [editingName, setEditingName] = useState('');
   const [error, setError] = useState<string | null>(null);
 
+  // Ambil BASE_URL secara dinamis dari file .env Vite
+  const BASE_URL = import.meta.env.VITE_API_URL;
+
   // 1. GET: Ambil data dari backend
   const fetchCategories = () => {
-    fetch('http://localhost:5000/api/categories')
+    fetch(`${BASE_URL}/api/categories`)
       .then((res) => {
         if (!res.ok) throw new Error('Gagal memuat kategori');
         return res.json();
@@ -36,7 +39,7 @@ export const DashboardCategory: React.FC = () => {
     if (!newCategoryName.trim()) return;
 
     try {
-      const res = await fetch('http://localhost:5000/api/categories', {
+      const res = await fetch(`${BASE_URL}/api/categories`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: newCategoryName.trim() }),
@@ -54,7 +57,7 @@ export const DashboardCategory: React.FC = () => {
     if (!editingName.trim()) return;
 
     try {
-      const res = await fetch(`http://localhost:5000/api/categories/${id}`, {
+      const res = await fetch(`${BASE_URL}/api/categories/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: editingName.trim() }),
@@ -72,7 +75,7 @@ export const DashboardCategory: React.FC = () => {
     if (!window.confirm('Yakin ingin menghapus kategori ini?')) return;
 
     try {
-      const res = await fetch(`http://localhost:5000/api/categories/${id}`, {
+      const res = await fetch(`${BASE_URL}/api/categories/${id}`, {
         method: 'DELETE',
       });
       if (!res.ok) throw new Error('Gagal menghapus kategori');

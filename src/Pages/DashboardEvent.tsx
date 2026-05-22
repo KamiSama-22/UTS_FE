@@ -34,9 +34,13 @@ export const DashboardEvent: React.FC<DashboardEventProps> = ({ onEditAction }) 
   const [error, setError] = useState<string>('');
   const navigate = useNavigate();
 
+  // Ambil BASE_URL secara dinamis dari file .env Vite
+  const BASE_URL = import.meta.env.VITE_API_URL;
+
   const muatUlangEvent = () => {
     setLoading(true);
-    fetch('http://localhost:5000/api/events?t=${Date.now()}')
+    // Menggunakan backtick dan variabel BASE_URL dinamis
+    fetch(`${BASE_URL}/api/events?t=${Date.now()}`)
       .then((res) => {
         if (!res.ok) throw new Error('Gagal mengambil data dari server');
         return res.json();
@@ -55,10 +59,10 @@ export const DashboardEvent: React.FC<DashboardEventProps> = ({ onEditAction }) 
     muatUlangEvent();
   }, []);
 
-  
   const eksekusiHapus = (id: number) => {
     if (window.confirm('Apakah Anda yakin ingin menghapus event ini?')) {
-      fetch(`http://localhost:5000/api/events/${id}`, {
+      // Menggunakan backtick dan variabel BASE_URL dinamis
+      fetch(`${BASE_URL}/api/events/${id}`, {
         method: 'DELETE',
       })
         .then((res) => {

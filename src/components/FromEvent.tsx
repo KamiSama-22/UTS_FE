@@ -15,13 +15,18 @@ export const FormEvent: React.FC = () => {
 
   const navigate = useNavigate();
 
+  // Ambil BASE_URL secara dinamis dari file .env Vite
+  const BASE_URL = import.meta.env.VITE_API_URL;
+
   useEffect(() => {
-    fetch('http://localhost:5000/api/categories')
+    // Mengambil data kategori untuk dropdown pilihan
+    fetch(`${BASE_URL}/api/categories`)
       .then(res => res.json())
       .then(data => setCategories(data))
       .catch(err => console.error("Gagal load kategori:", err));
 
-    fetch('http://localhost:5000/api/pembicara')
+    // Mengambil data pembicara untuk dropdown pilihan
+    fetch(`${BASE_URL}/api/pembicara`)
       .then(res => res.json())
       .then(data => setSpeakers(data)) 
       .catch(err => console.error("Gagal load pembicara:", err));
@@ -44,7 +49,8 @@ export const FormEvent: React.FC = () => {
       pembicaraId: Number(selectedSpeaker)
     };
 
-    fetch('http://localhost:5000/api/events', {
+    // Menyimpan data event baru ke backend secara dinamis
+    fetch(`${BASE_URL}/api/events`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(bodyData)
